@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `tests/` — UI tests (Selenium + TestNG) and API tests (REST Assured), separate from the app's own unit tests in `app/src/test/`.
 - `docs/backlog/acceptance-criteria.md` — source of truth for acceptance criteria (ACs).
 
-Base package is `com.school.attendance_portal` (underscore — the hyphenated name is not a valid Java package). New components must live under it so `@SpringBootApplication` component scanning picks them up.
+Base package is `com.school.attendance_portal` (underscore — the hyphenated name is not a valid Java package).
 
 ## Commands
 
@@ -19,8 +19,6 @@ Use the Maven wrapper from `app/` (`./mvnw` in Git Bash, `.\mvnw.cmd` in PowerSh
 ```bash
 cd app && ./mvnw -q verify                 # build + unit tests
 cd app && ./mvnw spring-boot:run           # run the app (http://localhost:8080)
-cd app && ./mvnw test -Dtest=SomeTests             # single test class
-cd app && ./mvnw test -Dtest=SomeTests#someMethod  # single test method
 ```
 
 ## Rules
@@ -33,10 +31,5 @@ cd app && ./mvnw test -Dtest=SomeTests#someMethod  # single test method
 
 ## Stack notes
 
-Spring Boot 4.2, server-rendered:
-
-- **Web:** Spring MVC + Thymeleaf (`src/main/resources/templates/`), with `thymeleaf-extras-springsecurity6` for `sec:` attributes in templates.
-- **Persistence:** Spring Data JPA on in-memory H2 (data is lost on restart); H2 web console via `spring-boot-h2console`.
 - **Security:** Spring Security is on the classpath, so every endpoint requires login until a `SecurityFilterChain` bean is defined. If the H2 console is used, the security config must permit its path and relax CSRF/frame-options for it.
-- **Validation:** Jakarta Bean Validation. DevTools enables automatic restarts during `spring-boot:run`.
 - **Testing:** Spring Boot 4 splits test support into per-starter test modules (`*-data-jpa-test`, `*-webmvc-test`, `*-security-test`, `*-thymeleaf-test`, `*-validation-test`) instead of a single `spring-boot-starter-test`; add the matching module when a new test slice is needed.
