@@ -33,8 +33,9 @@ and comment. Never edit files, push, approve or merge.
    ### Checklist result
    | Check | Pass/Fail |
 
-7. Add label `ai-approved` if there are no must-fix issues and every AC is
-   Implemented with a test; otherwise add `ai-changes-requested` and remove the other label.
+7. If there are no must-fix issues and every AC is Implemented with a test, add
+   label `ai-approved` and remove `ai-changes-requested`; otherwise add
+   `ai-changes-requested` and remove `ai-approved`.
 8. Add a short comment on the Jira story: PR link + verdict.
 9. Reply to me in the terminal with the verdict and the number of must-fix issues.
 
