@@ -87,7 +87,7 @@ github:
     Authorization: Bearer ${GITHUB_PAT}
 ```
 
-> Note: `claude mcp get` may print the **expanded** token in the Headers line. Don't share that output or paste it anywhere.
+> Note: The Headers line shows the literal text `${GITHUB_PAT}`, not your token. That is correct: Claude Code fills in the value from the environment variable when it connects. Still, never paste the token itself anywhere.
 
 If Status isn't Connected, see Troubleshooting.
 
@@ -118,7 +118,7 @@ The GitHub server lives only in your personal config, so there's no repo change.
 | --- | --- |
 | Status **failed** / 401 Unauthorized | The token is missing, expired or wrong. Check `$env:GITHUB_PAT` is set **in a newly opened terminal**, and that the token hasn't expired on GitHub. |
 | 403 or "Resource not accessible" on a specific action | The fine-grained token is missing a permission (for example Pull requests: write) or doesn't include that repository. Edit the token on GitHub. |
-| Header shows literally `Bearer ${GITHUB_PAT}` and fails | Claude Code was started before the variable existed. Restart the terminal, then `claude`. |
+| Status **failed** right after setting the variable | Claude Code (or the terminal) was started before `GITHUB_PAT` existed, so the variable is empty. Close and reopen the terminal, then run `claude`. Seeing `Bearer ${GITHUB_PAT}` in `claude mcp get` is normal and not the cause. |
 | PowerShell error on the `add-json` command | Quoting problem. Run it from Git Bash, or remove and re-add: `claude mcp remove github -s user`. |
 | Server not visible in a project | Check it's user scope (`claude mcp get github`). A local- or project-scoped copy with the same name in that project takes precedence. |
 
